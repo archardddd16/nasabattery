@@ -51,7 +51,9 @@ src/run_experiments.py          P1, P2, P3, ablation, hyper-parameter grids, LST
 src/extra_analysis.py           temperature groups, cost, permutation importance, interpolation check, fade
 src/build_paper.py              builds the full IEEE-format manuscript from results/
 src/build_short.py              builds the 4-page version
-notebooks/Battery_Degradation.ipynb   Colab notebook that runs the whole pipeline
+notebooks/Battery_Degradation.ipynb   Colab notebook that runs the whole pipeline (current analysis)
+notebooks/OLD_Battery_Degradation_random_split.ipynb   OLD notebook (random 80/20 split only)
+old_article/                    OLD article (PDF), the first version of the paper
 results/                        outputs of the run reported in the paper
 paper/                          the paper (PDF)
 slides/                         course presentation, in Indonesian (PDF)
@@ -69,6 +71,36 @@ python build_paper.py     --results ../results --out ../paper/paper_revised.docx
 
 Add `--no-lstm` to the first two commands if TensorFlow is not installed. Re-running overwrites `results/`, and the
 LSTM results will then differ slightly between machines.
+
+## OLD article and OLD code (kept as the starting point)
+
+This repository keeps the first version of the work so the change is traceable.
+
+- **OLD article:** `old_article/OLD_Article_Predicting_Lithium-ion_Battery_Capacity_Degradation.pdf` (*Predicting
+  Lithium-ion Battery Capacity Degradation Using Machine Learning Frameworks*). It reported Gradient Boosting at
+  RMSE 0.0955 Ah and R² 0.9129 on one random 80/20 split of all 1,415 rows.
+- **OLD code:** `notebooks/OLD_Battery_Degradation_random_split.ipynb`, the original notebook (code unchanged,
+  transcribed from the original Colab screenshots, with the output of that run).
+
+| Model | OLD run: RMSE (Ah) | MAE (Ah) | R² |
+|---|---|---|---|
+| Random Forest | 0.1143 | 0.0408 | 0.8752 |
+| Gradient Boosting | 0.0955 | 0.0475 | 0.9129 |
+| LSTM (1 step) | 0.2078 | 0.1140 | 0.5875 |
+
+Re-running the old notebook gives RF 0.1141 and GBR 0.0954 in this repository's environment, so the numbers agree up to
+library-version differences. The LSTM varies from run to run.
+
+**How the OLD material is used in the current analysis.** The OLD article and notebook are not discarded. They are
+the baseline that the current paper (`paper/`) analyses and corrects:
+
+- Same data, features, scaling and model settings, so the two results can be compared directly. P1 in the current
+  code repeats the OLD protocol.
+- The current analysis then tests whether the OLD scores hold up: leave-one-battery-out (P2) and chronological (P3)
+  validation, a same-cell interpolation baseline, and a 12-cell subset (the OLD run used all 34 cells, including
+  cells with as few as one cycle).
+- The result is that the OLD random-split scores are optimistic. The OLD claim that Gradient Boosting is best holds
+  under LOBO only by a small margin.
 
 ## Data
 
