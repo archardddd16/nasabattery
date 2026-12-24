@@ -53,7 +53,8 @@ src/build_paper.py              builds the full IEEE-format manuscript from resu
 src/build_short.py              builds the 4-page version
 notebooks/Battery_Degradation.ipynb   Colab notebook that runs the whole pipeline
 results/                        outputs of the run reported in the paper
-paper/                          manuscripts (.docx)
+paper/                          the paper (PDF)
+slides/                         course presentation, in Indonesian (PDF)
 ```
 
 ## Reproduce
